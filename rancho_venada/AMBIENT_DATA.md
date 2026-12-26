@@ -55,3 +55,24 @@ published historical series. Key daily corrections are February 4, 2024
 retained station counters: WY2024 22.54, WY2025 16.76, WY2026 22.82 inches.
 The recent October 2026 storm remains 0.36 inches. Private backups and detailed
 per-date replay results are retained on the ingestion computer.
+
+## PRISM gap fill on December 26, 2026
+
+Four dates were absent from the archived PRISM series and lacked sufficient
+station coverage. The daily precipitation values added to `prism.csv` are from
+the Oregon State University [PRISM daily grids](https://prism.nacse.org/data/)
+for the 4 km cell containing the RVWS waypoint (cell center 39.166667° N,
+122.333333° W). The source is the D2 product, sampled by grid date with no
+time shift. The dashboard converts millimeters to inches.
+
+| Grid date | Precipitation (mm) |
+| --- | ---: |
+| [2021-09-28](https://services.nacse.org/prism/data/get/us/4km/ppt/20210928) | 0.5167 |
+| [2021-09-29](https://services.nacse.org/prism/data/get/us/4km/ppt/20210929) | 0 |
+| [2021-09-30](https://services.nacse.org/prism/data/get/us/4km/ppt/20210930) | 0 |
+| [2021-10-01](https://services.nacse.org/prism/data/get/us/4km/ppt/20211001) | 0 |
+
+Existing values were retained. The original extract's grid cell and product
+version are unverified. On October 24, 2021, the D2 grid at RVWS gives 38.7323 mm
+and the archived series gives 32.521 mm. The four added values should be
+treated as a separate extraction.
